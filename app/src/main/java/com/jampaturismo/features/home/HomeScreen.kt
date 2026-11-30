@@ -2,7 +2,6 @@ package com.jampaturismo.features.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -13,7 +12,6 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -94,10 +92,14 @@ fun HomeScreen(
                 Text(
                     text = "Passeios Recomendados Agora",
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 TextButton(onClick = onNavigateToPlaces) {
-                    Text("Ver todos")
+                    Text(
+                        text = "Ver todos",
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
             }
         }
@@ -132,7 +134,7 @@ private fun HeaderSection(
             Text(
                 text = "JAMPA TURISMO",
                 style = MaterialTheme.typography.labelLarge,
-                color = AquaCyan
+                color = MaterialTheme.colorScheme.primary
             )
             Text(
                 text = "João Pessoa & Litoral",
@@ -152,12 +154,11 @@ private fun HeaderSection(
             Icon(
                 imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
                 contentDescription = "Alternar Modo Noturno",
-                tint = if (isDarkTheme) Color(0xFFFFB703) else OceanBlue
+                tint = if (isDarkTheme) Color(0xFFFFB703) else MaterialTheme.colorScheme.primary
             )
         }
     }
 }
-
 
 @Composable
 private fun HeroRecommendationCard(
@@ -182,6 +183,7 @@ private fun HeroRecommendationCard(
         )
     }
 
+    // Este card mantém gradiente escuro fixo em ambos os temas, então textos brancos funcionam bem aqui
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -261,7 +263,7 @@ private fun QuickMetricsRow(
                     Icon(
                         imageVector = Icons.Default.Navigation,
                         contentDescription = null,
-                        tint = OceanBlue,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -276,7 +278,7 @@ private fun QuickMetricsRow(
                     text = "${tideData.currentHeight}m",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
-                    color = OceanBlue
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = "Mín: ${tideData.nextLowTide.height}m às ${tideData.nextLowTide.time}",
@@ -324,7 +326,6 @@ private fun QuickMetricsRow(
     }
 }
 
-
 @Composable
 private fun RecommendedPlaceCard(
     place: TouristPlace,
@@ -353,7 +354,7 @@ private fun RecommendedPlaceCard(
                 Text(
                     text = place.category.label,
                     fontSize = 11.sp,
-                    color = AquaCyan,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(2.dp))
@@ -375,7 +376,7 @@ private fun RecommendedPlaceCard(
                         text = "🌊 Maré ideal: ≤ ${place.idealTideMaxHeight}m",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
-                        color = OceanBlue
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -383,14 +384,13 @@ private fun RecommendedPlaceCard(
     }
 }
 
-
 @androidx.compose.ui.tooling.preview.Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun HomeScreenPreview() {
     com.jampaturismo.core.theme.JampaTurismoTheme {
         HomeScreen(
-            recommendedPlaces = com.jampaturismo.data.repository.TouristPlaceRepository().getPlaceById("areia_vermelha")?.let { listOf(it) } ?: emptyList()
+            recommendedPlaces = com.jampaturismo.data.repository.TouristPlaceRepository()
+                .getPlaceById("areia_vermelha")?.let { listOf(it) } ?: emptyList()
         )
     }
 }
-

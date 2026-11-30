@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -14,7 +15,9 @@ import androidx.navigation.compose.rememberNavController
 import com.jampaturismo.core.navigation.Screen
 import com.jampaturismo.core.navigation.bottomNavItems
 import com.jampaturismo.core.theme.AquaCyan
-import com.jampaturismo.core.theme.OceanBlue
+import com.jampaturismo.core.theme.JampaTurismoTheme
+import com.jampaturismo.core.ui.components.PlaceDetailsBottomSheet
+import com.jampaturismo.data.model.TouristPlace
 import com.jampaturismo.features.home.HomeScreen
 import com.jampaturismo.features.home.HomeViewModel
 import com.jampaturismo.features.map.MapScreen
@@ -44,7 +47,7 @@ fun JampaTurismoApp(
     val placesUiState by placesViewModel.uiState.collectAsState()
     val mapUiState by mapViewModel.uiState.collectAsState()
 
-    var selectedPlaceForDetails by remember { mutableStateOf<com.jampaturismo.data.model.TouristPlace?>(null) }
+    var selectedPlaceForDetails by remember { mutableStateOf<TouristPlace?>(null) }
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
@@ -64,8 +67,8 @@ fun JampaTurismoApp(
                         label = { Text(text = screen.title) },
                         selected = isSelected,
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = OceanBlue,
-                            selectedTextColor = OceanBlue,
+                            selectedIconColor = MaterialTheme.colorScheme.primary,
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
                             indicatorColor = AquaCyan.copy(alpha = 0.25f),
                             unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -105,7 +108,6 @@ fun JampaTurismoApp(
                 )
             }
 
-
             // 2. Aba Marés (Matheus Henrique do Egíto)
             composable(Screen.Tides.route) {
                 TidesScreen(tideData = tidesUiState.tideData)
@@ -113,8 +115,8 @@ fun JampaTurismoApp(
 
             // 3. Aba Explorar (Murillo Lopes)
             composable(Screen.Places.route) {
-                val context = androidx.compose.ui.platform.LocalContext.current
-                androidx.compose.runtime.LaunchedEffect(Unit) {
+                val context = LocalContext.current
+                LaunchedEffect(Unit) {
                     placesViewModel.attachContext(context)
                 }
 
@@ -142,15 +144,13 @@ fun JampaTurismoApp(
                     onPlaceSelected = { mapViewModel.onSelectPlace(it) }
                 )
             }
-
         }
 
         // BottomSheet Interativo de Detalhes do Passeio (Sprint 4 & 5)
-        if (selectedPlaceForDetails != null) {
-            val place = selectedPlaceForDetails!!
+        selectedPlaceForDetails?.let { place ->
             val isFavorite = placesUiState.favoriteIds.contains(place.id)
 
-            com.jampaturismo.core.ui.components.PlaceDetailsBottomSheet(
+            PlaceDetailsBottomSheet(
                 place = place,
                 currentTideHeight = homeUiState.tideData.currentHeight,
                 isFavorite = isFavorite,
@@ -168,17 +168,13 @@ fun JampaTurismoApp(
                 }
             )
         }
-
     }
 }
-
-
 
 @androidx.compose.ui.tooling.preview.Preview(showBackground = true)
 @Composable
 private fun JampaTurismoAppPreview() {
-    com.jampaturismo.core.theme.JampaTurismoTheme {
+    JampaTurismoTheme {
         JampaTurismoApp()
     }
 }
-
