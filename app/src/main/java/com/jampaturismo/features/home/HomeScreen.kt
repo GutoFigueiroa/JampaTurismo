@@ -25,9 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.jampaturismo.core.theme.AquaCyan
-import com.jampaturismo.core.theme.DeepNavy
-import com.jampaturismo.core.theme.OceanBlue
+import com.jampaturismo.core.theme.*
 import com.jampaturismo.core.ui.components.SafeWindowBadge
 import com.jampaturismo.data.model.TideData
 import com.jampaturismo.data.model.TideSafetyLevel
@@ -183,7 +181,7 @@ private fun HeroRecommendationCard(
         )
     }
 
-    // Este card mantém gradiente escuro fixo em ambos os temas, então textos brancos funcionam bem aqui
+    // Este card contém cores adaptativas para cada tema, porém deve ser mantido o texto branco para highlight
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -194,7 +192,7 @@ private fun HeroRecommendationCard(
             modifier = Modifier
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(DeepNavy, OceanBlue)
+                        colors = listOf(MaterialTheme.colorScheme.onSurfaceVariant, MaterialTheme.colorScheme.primary)
                     )
                 )
                 .padding(20.dp)
@@ -220,7 +218,7 @@ private fun HeroRecommendationCard(
 
                 Button(
                     onClick = onExploreClick,
-                    colors = ButtonDefaults.buttonColors(containerColor = AquaCyan),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text(
