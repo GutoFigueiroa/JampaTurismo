@@ -6,7 +6,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Air
-import androidx.compose.material.icons.filled.Opacity
 import androidx.compose.material.icons.filled.Umbrella
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.filled.WbTwilight
@@ -20,9 +19,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.jampaturismo.core.theme.AquaCyan
+import com.jampaturismo.core.theme.CoralDanger
 import com.jampaturismo.core.theme.DeepNavy
 import com.jampaturismo.core.theme.OceanBlue
+import com.jampaturismo.core.theme.TurquoiseSafe
 import com.jampaturismo.data.model.WeatherData
 
 /**
@@ -45,7 +45,7 @@ fun WeatherScreen(
                 Text(
                     text = "METEOROLOGIA",
                     style = MaterialTheme.typography.labelLarge,
-                    color = AquaCyan
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Text(
                     text = "Clima & Vento",
@@ -125,7 +125,8 @@ fun WeatherScreen(
             Text(
                 text = "Condições Náuticas e Balneabilidade",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground
             )
         }
 
@@ -174,7 +175,7 @@ fun WeatherScreen(
             }
         }
 
-        // Seção Boletim de Balneabilidade SUDEMA (Inovação - Ponto 3)
+        // Seção Boletim de Balneabilidade SUDEMA
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -198,7 +199,7 @@ fun WeatherScreen(
                             text = "Boletim SUDEMA/PB",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = AquaCyan
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                     Text(
@@ -209,7 +210,6 @@ fun WeatherScreen(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    // Linhas de Praias monitoradas
                     SudemaBeachStatusRow(beach = "Praia de Tambaú", status = "Própria para Banho", isSafe = true)
                     SudemaBeachStatusRow(beach = "Praia de Cabo Branco", status = "Própria para Banho", isSafe = true)
                     SudemaBeachStatusRow(beach = "Praia do Seixas / Penha", status = "Excelente para Banho", isSafe = true)
@@ -239,7 +239,7 @@ private fun SudemaBeachStatusRow(
                 modifier = Modifier
                     .size(8.dp)
                     .background(
-                        color = if (isSafe) com.jampaturismo.core.theme.TurquoiseSafe else com.jampaturismo.core.theme.CoralDanger,
+                        color = if (isSafe) TurquoiseSafe else CoralDanger,
                         shape = RoundedCornerShape(2.dp)
                     )
             )
@@ -255,11 +255,10 @@ private fun SudemaBeachStatusRow(
             text = status,
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
-            color = if (isSafe) com.jampaturismo.core.theme.TurquoiseSafe else com.jampaturismo.core.theme.CoralDanger
+            color = if (isSafe) TurquoiseSafe else CoralDanger
         )
     }
 }
-
 
 @Composable
 private fun WeatherMetricItem(
@@ -279,7 +278,7 @@ private fun WeatherMetricItem(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = OceanBlue,
+                tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(24.dp)
             )
             Spacer(modifier = Modifier.height(10.dp))
@@ -312,4 +311,3 @@ private fun WeatherScreenPreview() {
         WeatherScreen()
     }
 }
-

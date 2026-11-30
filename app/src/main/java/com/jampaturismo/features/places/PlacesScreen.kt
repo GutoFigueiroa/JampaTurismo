@@ -20,15 +20,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.jampaturismo.core.theme.AquaCyan
 import com.jampaturismo.core.theme.CoralDanger
-import com.jampaturismo.core.theme.OceanBlue
 import com.jampaturismo.data.model.PlaceCategory
 import com.jampaturismo.data.model.TouristPlace
 
@@ -62,7 +59,7 @@ fun PlacesScreen(
                 Text(
                     text = "EXPLORAR",
                     style = MaterialTheme.typography.labelLarge,
-                    color = AquaCyan
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Text(
                     text = "Roteiros & Passeios",
@@ -78,18 +75,23 @@ fun PlacesScreen(
             }
         }
 
-        // 1. Barra de Busca Textual (Melhoria Imediata)
+        // 1. Barra de Busca Textual
         item {
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = onSearchQueryChange,
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("Buscar praias, falésias, corais...") },
+                placeholder = {
+                    Text(
+                        text = "Buscar praias, falésias, corais...",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Default.Search,
                         contentDescription = "Buscar",
-                        tint = OceanBlue
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 },
                 trailingIcon = {
@@ -97,7 +99,8 @@ fun PlacesScreen(
                         IconButton(onClick = { onSearchQueryChange("") }) {
                             Icon(
                                 imageVector = Icons.Default.Clear,
-                                contentDescription = "Limpar busca"
+                                contentDescription = "Limpar busca",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -105,7 +108,9 @@ fun PlacesScreen(
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = AquaCyan,
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
                     unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
                     focusedContainerColor = MaterialTheme.colorScheme.surface,
                     unfocusedContainerColor = MaterialTheme.colorScheme.surface
@@ -116,7 +121,6 @@ fun PlacesScreen(
         // 2. Filtro por Categorias + Chip de Favoritos
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                // Chip Especial de Favoritos
                 item {
                     FilterChip(
                         selected = showOnlyFavorites,
@@ -136,7 +140,7 @@ fun PlacesScreen(
                         label = { Text("Todos") }
                     )
                 }
-                items(PlaceCategory.values()) { category ->
+                items(PlaceCategory.entries) { category ->
                     FilterChip(
                         selected = selectedCategory == category && !showOnlyFavorites,
                         onClick = { onCategorySelected(category) },
@@ -161,7 +165,8 @@ fun PlacesScreen(
                         Text(
                             text = "🏝️ Nenhum destino encontrado",
                             fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp
+                            fontSize = 16.sp,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
@@ -203,7 +208,6 @@ private fun PlaceCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Column {
-            // Imagem do Atrativo com Botão de Favoritar Sobreposto
             Box(modifier = Modifier.fillMaxWidth().height(160.dp)) {
                 if (place.imageUrl.isNotBlank()) {
                     AsyncImage(
@@ -214,7 +218,6 @@ private fun PlaceCard(
                     )
                 }
 
-                // Botão de Favoritar redondo no topo direito
                 IconButton(
                     onClick = onToggleFavorite,
                     modifier = Modifier
@@ -233,7 +236,6 @@ private fun PlaceCard(
                 }
             }
 
-
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -244,15 +246,16 @@ private fun PlaceCard(
                         text = place.category.label.uppercase(),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = AquaCyan
+                        color = MaterialTheme.colorScheme.primary
                     )
                     if (place.tideDependency) {
                         SuggestionChip(
                             onClick = {},
                             label = {
                                 Text(
-                                    "Maré ≤ ${place.idealTideMaxHeight}m",
-                                    fontSize = 11.sp
+                                    text = "Maré ≤ ${place.idealTideMaxHeight}m",
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             },
                             icon = {
@@ -260,7 +263,7 @@ private fun PlaceCard(
                                     imageVector = Icons.Default.Waves,
                                     contentDescription = null,
                                     modifier = Modifier.size(14.dp),
-                                    tint = OceanBlue
+                                    tint = MaterialTheme.colorScheme.primary
                                 )
                             }
                         )
@@ -300,7 +303,7 @@ private fun PlaceCard(
                     Icon(
                         imageVector = Icons.Default.Info,
                         contentDescription = null,
-                        tint = OceanBlue,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -316,7 +319,6 @@ private fun PlaceCard(
     }
 }
 
-
 @androidx.compose.ui.tooling.preview.Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun PlacesScreenPreview() {
@@ -325,4 +327,3 @@ private fun PlacesScreenPreview() {
         PlacesScreen(places = samplePlaces)
     }
 }
-

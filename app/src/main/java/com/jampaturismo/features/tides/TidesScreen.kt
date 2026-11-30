@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jampaturismo.core.notification.TideNotificationHelper
 import com.jampaturismo.core.theme.AquaCyan
-import com.jampaturismo.core.theme.OceanBlue
+import com.jampaturismo.core.theme.DeepNavy
 import com.jampaturismo.core.theme.TurquoiseSafe
 import com.jampaturismo.core.ui.components.SafeWindowBadge
 import com.jampaturismo.core.ui.components.TideWaveChart
@@ -55,7 +55,7 @@ fun TidesScreen(
                 Text(
                     text = "TÁBUA DA MARÉ",
                     style = MaterialTheme.typography.labelLarge,
-                    color = AquaCyan
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Text(
                     text = "Monitoramento Marítimo",
@@ -88,12 +88,13 @@ fun TidesScreen(
                         Text(
                             text = "Nível Atual da Água",
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Icon(
                             imageVector = Icons.Default.Water,
                             contentDescription = null,
-                            tint = OceanBlue
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
 
@@ -104,7 +105,7 @@ fun TidesScreen(
                             text = "${tideData.currentHeight}",
                             fontSize = 42.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            color = OceanBlue
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = " metros",
@@ -121,7 +122,7 @@ fun TidesScreen(
             }
         }
 
-        // Gráfico da Curva da Maré em Canvas (Melhoria Técnica - Ponto 2)
+        // Gráfico da Curva da Maré em Canvas
         item {
             TideWaveChart(
                 dailyPeaks = tideData.dailyPeaks,
@@ -134,10 +135,10 @@ fun TidesScreen(
             Text(
                 text = "Picos da Maré Hoje",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground
             )
         }
-
 
         // Lista de Picos do Dia
         items(tideData.dailyPeaks) { peak ->
@@ -158,7 +159,7 @@ fun TidesScreen(
                     Icon(
                         imageVector = Icons.Default.Info,
                         contentDescription = null,
-                        tint = OceanBlue,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(24.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
@@ -166,7 +167,8 @@ fun TidesScreen(
                         Text(
                             text = "Regra de Segurança para Embarque",
                             fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
@@ -182,7 +184,7 @@ fun TidesScreen(
             }
         }
 
-        // Card de Lembrete / Notificação Local (Melhoria Imediata)
+        // Card de Lembrete / Notificação Local
         item {
             val context = LocalContext.current
             var notificationSent by remember { mutableStateOf(false) }
@@ -198,7 +200,7 @@ fun TidesScreen(
                         Icon(
                             imageVector = Icons.Default.NotificationsActive,
                             contentDescription = null,
-                            tint = AquaCyan,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(22.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -219,6 +221,9 @@ fun TidesScreen(
                     )
 
                     Spacer(modifier = Modifier.height(12.dp))
+                    val buttonContainerColor = if (notificationSent) TurquoiseSafe else AquaCyan
+                    val buttonContentColor = if (notificationSent) Color.White else DeepNavy
+
                     Button(
                         onClick = {
                             TideNotificationHelper.sendTideAlertNotification(
@@ -229,7 +234,8 @@ fun TidesScreen(
                             notificationSent = true
                         },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (notificationSent) TurquoiseSafe else OceanBlue
+                            containerColor = buttonContainerColor,
+                            contentColor = buttonContentColor
                         ),
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth()
@@ -249,7 +255,6 @@ fun TidesScreen(
                 }
             }
         }
-
     }
 }
 
@@ -272,15 +277,13 @@ private fun TidePeakRow(peak: TidePeak) {
                     modifier = Modifier
                         .size(36.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(
-                            if (peak.isLowTide) AquaCyan.copy(alpha = 0.2f) else OceanBlue.copy(alpha = 0.15f)
-                        ),
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = if (peak.isLowTide) Icons.Default.ArrowDownward else Icons.Default.ArrowUpward,
                         contentDescription = null,
-                        tint = if (peak.isLowTide) AquaCyan else OceanBlue,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -289,7 +292,8 @@ private fun TidePeakRow(peak: TidePeak) {
                     Text(
                         text = if (peak.isLowTide) "Maré Baixa (Baixa-mar)" else "Maré Alta (Preamar)",
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 14.sp
+                        fontSize = 14.sp,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = if (peak.isLowTide) "Ideal para passeios em corais" else "Navegação em mar aberto",
@@ -304,7 +308,7 @@ private fun TidePeakRow(peak: TidePeak) {
                     text = "${peak.height}m",
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
-                    color = if (peak.isLowTide) AquaCyan else OceanBlue
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = peak.time,
@@ -323,4 +327,3 @@ private fun TidesScreenPreview() {
         TidesScreen()
     }
 }
-

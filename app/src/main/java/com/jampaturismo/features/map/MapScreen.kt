@@ -8,8 +8,6 @@ import android.location.Location
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,8 +20,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -35,7 +31,7 @@ import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.*
 import com.jampaturismo.core.theme.AquaCyan
-import com.jampaturismo.core.theme.OceanBlue
+import com.jampaturismo.core.theme.DeepNavy
 import com.jampaturismo.data.model.TouristPlace
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -63,6 +59,12 @@ fun MapScreen(
 
     var selectedPlace by remember { mutableStateOf<TouristPlace?>(places.firstOrNull()) }
     var currentUserLatLng by remember { mutableStateOf<LatLng?>(userLocation) }
+
+    LaunchedEffect(userLocation) {
+        if (userLocation != null) {
+            currentUserLatLng = userLocation
+        }
+    }
 
     // Atualiza o local selecionado quando os dados carregarem
     LaunchedEffect(places) {
@@ -180,18 +182,19 @@ fun MapScreen(
                         text = "MAPA INTERATIVO",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = AquaCyan
+                        color = MaterialTheme.colorScheme.primary
                     )
                     Text(
                         text = "${places.size} Atrativos no Litoral da Paraíba",
                         fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
                 Icon(
                     imageVector = Icons.Default.Place,
                     contentDescription = null,
-                    tint = OceanBlue
+                    tint = MaterialTheme.colorScheme.primary
                 )
             }
         }
@@ -220,7 +223,7 @@ fun MapScreen(
                     }
                 },
                 containerColor = MaterialTheme.colorScheme.surface,
-                contentColor = OceanBlue,
+                contentColor = MaterialTheme.colorScheme.primary,
                 shape = CircleShape,
                 modifier = Modifier.size(48.dp)
             ) {
@@ -240,7 +243,7 @@ fun MapScreen(
                     }
                 },
                 containerColor = MaterialTheme.colorScheme.surface,
-                contentColor = OceanBlue,
+                contentColor = MaterialTheme.colorScheme.primary,
                 shape = CircleShape,
                 modifier = Modifier.size(48.dp)
             ) {
@@ -272,7 +275,7 @@ fun MapScreen(
                             Text(
                                 text = place.category.label,
                                 fontSize = 11.sp,
-                                color = AquaCyan,
+                                color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
@@ -294,7 +297,7 @@ fun MapScreen(
                                     text = "📍 Você está a ${distanceKm} km daqui",
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = OceanBlue
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                             }
                         }
@@ -312,7 +315,10 @@ fun MapScreen(
                                     context.startActivity(Intent(Intent.ACTION_VIEW, webUri))
                                 }
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = OceanBlue),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = AquaCyan,
+                                contentColor = DeepNavy
+                            ),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(
@@ -321,7 +327,7 @@ fun MapScreen(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Rotas")
+                            Text("Rotas", fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -337,4 +343,3 @@ fun MapScreen(
         }
     }
 }
-

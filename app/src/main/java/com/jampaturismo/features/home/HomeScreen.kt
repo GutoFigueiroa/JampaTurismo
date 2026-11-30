@@ -2,7 +2,6 @@ package com.jampaturismo.features.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -13,7 +12,6 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -27,9 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.jampaturismo.core.theme.AquaCyan
-import com.jampaturismo.core.theme.DeepNavy
-import com.jampaturismo.core.theme.OceanBlue
+import com.jampaturismo.core.theme.*
 import com.jampaturismo.core.ui.components.SafeWindowBadge
 import com.jampaturismo.data.model.TideData
 import com.jampaturismo.data.model.TideSafetyLevel
@@ -94,10 +90,14 @@ fun HomeScreen(
                 Text(
                     text = "Passeios Recomendados Agora",
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 TextButton(onClick = onNavigateToPlaces) {
-                    Text("Ver todos")
+                    Text(
+                        text = "Ver todos",
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
             }
         }
@@ -132,7 +132,7 @@ private fun HeaderSection(
             Text(
                 text = "JAMPA TURISMO",
                 style = MaterialTheme.typography.labelLarge,
-                color = AquaCyan
+                color = MaterialTheme.colorScheme.primary
             )
             Text(
                 text = "João Pessoa & Litoral",
@@ -152,12 +152,11 @@ private fun HeaderSection(
             Icon(
                 imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
                 contentDescription = "Alternar Modo Noturno",
-                tint = if (isDarkTheme) Color(0xFFFFB703) else OceanBlue
+                tint = if (isDarkTheme) Color(0xFFFFB703) else MaterialTheme.colorScheme.primary
             )
         }
     }
 }
-
 
 @Composable
 private fun HeroRecommendationCard(
@@ -182,6 +181,7 @@ private fun HeroRecommendationCard(
         )
     }
 
+    // Este card contém cores adaptativas para cada tema, porém deve ser mantido o texto branco para highlight
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -192,7 +192,7 @@ private fun HeroRecommendationCard(
             modifier = Modifier
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(DeepNavy, OceanBlue)
+                        colors = listOf(MaterialTheme.colorScheme.onSurfaceVariant, MaterialTheme.colorScheme.primary)
                     )
                 )
                 .padding(20.dp)
@@ -218,7 +218,7 @@ private fun HeroRecommendationCard(
 
                 Button(
                     onClick = onExploreClick,
-                    colors = ButtonDefaults.buttonColors(containerColor = AquaCyan),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text(
@@ -261,7 +261,7 @@ private fun QuickMetricsRow(
                     Icon(
                         imageVector = Icons.Default.Navigation,
                         contentDescription = null,
-                        tint = OceanBlue,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -276,7 +276,7 @@ private fun QuickMetricsRow(
                     text = "${tideData.currentHeight}m",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
-                    color = OceanBlue
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = "Mín: ${tideData.nextLowTide.height}m às ${tideData.nextLowTide.time}",
@@ -324,7 +324,6 @@ private fun QuickMetricsRow(
     }
 }
 
-
 @Composable
 private fun RecommendedPlaceCard(
     place: TouristPlace,
@@ -353,7 +352,7 @@ private fun RecommendedPlaceCard(
                 Text(
                     text = place.category.label,
                     fontSize = 11.sp,
-                    color = AquaCyan,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(2.dp))
@@ -375,7 +374,7 @@ private fun RecommendedPlaceCard(
                         text = "🌊 Maré ideal: ≤ ${place.idealTideMaxHeight}m",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
-                        color = OceanBlue
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
@@ -383,14 +382,13 @@ private fun RecommendedPlaceCard(
     }
 }
 
-
 @androidx.compose.ui.tooling.preview.Preview(showBackground = true, showSystemUi = true)
 @Composable
 private fun HomeScreenPreview() {
     com.jampaturismo.core.theme.JampaTurismoTheme {
         HomeScreen(
-            recommendedPlaces = com.jampaturismo.data.repository.TouristPlaceRepository().getPlaceById("areia_vermelha")?.let { listOf(it) } ?: emptyList()
+            recommendedPlaces = com.jampaturismo.data.repository.TouristPlaceRepository()
+                .getPlaceById("areia_vermelha")?.let { listOf(it) } ?: emptyList()
         )
     }
 }
-
